@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Estratégico | Café de Tere</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Lato:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #6D4C41; /* Marrón café */
+            --secondary-color: #F5F5F5; /* Fondo claro */
+            --accent-color: #FFC107; /* Acento amarillo/dorado */
+            --text-color: #3E2723; /* Texto oscuro */
+            --white-color: #FFFFFF;
+            --border-radius: 8px;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            color: var(--primary-color);
+            font-size: 2.8em;
+            margin-bottom: 0;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #757575;
+        }
+
+        h2 {
+            font-family: 'Merriweather', serif;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-top: 50px;
+        }
+
+        .priority-matrix {
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .priority-matrix ol {
+            padding-left: 20px;
+        }
+
+        .priority-matrix li {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .priority-matrix strong {
+            color: var(--primary-color);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .kpi-card {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .kpi-card .value {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .kpi-card .label {
+            font-size: 1em;
+            margin: 0;
+        }
+
+        .accordion .topic {
+            background: var(--white-color);
+            margin-bottom: 10px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .accordion .topic-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2em;
+            background: var(--white-color);
+            transition: background-color 0.3s;
+        }
+        
+        .accordion .topic-header:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .accordion .topic-header .arrow {
+            transition: transform 0.3s;
+            font-size: 1.5em;
+        }
+
+        .accordion .topic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            padding: 0 20px;
+        }
+        
+        .accordion .topic.active .topic-content {
+            padding: 20px;
+            padding-top: 0;
+        }
+
+        .accordion .topic.active .topic-header .arrow {
+            transform: rotate(180deg);
+        }
+        
+        .topic-content h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        
+        .topic-content .detail {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 15px;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .tweet-card {
+            background: var(--white-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .tweet-card .text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .tweet-card .stats {
+            font-weight: 700;
+        }
+        
+        .insights-card {
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Dashboard Estratégico: Café de Tere</h1>
+            <p>Análisis de Reputación y Oportunidades a partir de la Conversación en X (Twitter)</p>
+        </header>
+
+        <section id="priorities">
+            <h2>Matriz de Prioridades para el Negocio</h2>
+            <div class="priority-matrix">
+                <ol>
+                    <li><strong>Modernizar Pagos:</strong> Implementar urgentemente sistemas de pago con tarjeta, contactless y QR. Comunicar activamente esta mejora.</li>
+                    <li><strong>Estandarizar el Sabor:</strong> Recuperar y mantener la consistencia en sabor y temperatura del bolón y tigrillo mediante controles de calidad y pruebas sensoriales.</li>
+                    <li><strong>Recalibrar Propuesta de Valor:</strong> Ajustar la relación entre porciones, combos y precios de extras para mejorar la percepción de valor sin devaluar la marca.</li>
+                    <li><strong>Optimizar el Delivery:</strong> Rediseñar la oferta a domicilio (mínimos, costos, combos) y habilitar opciones de pre-orden y recolección (pick-up).</li>
+                    <li><strong>Gestionar Reputación Activamente:</strong> Usar la escucha social para responder con empatía, activar a los fans y manejar la polarización en redes.</li>
+                    <li><strong>Planificar Expansión Controlada:</strong> Desarrollar un plan piloto para la expansión (ej. Quito) con manuales de operación estrictos para proteger la calidad.</li>
+                    <li><strong>Reforzar el Storytelling:</strong> Comunicar la historia de tradición e higiene como los grandes diferenciadores frente a la competencia.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="kpis">
+            <h2>Indicadores Clave de la Conversación</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <p class="value">28,090</p>
+                    <p class="label">Máximo de Retweets en un Tweet</p>
+                </div>
+                <div class="kpi-card">
+                    <p class="value">~2M</p>
+                    <p class="label">Alcance Máximo por Seguidor de Usuario</p>
+                </div>
+                <div class="kpi-card">
+                    <p class="value">12</p>
+                    <p class="label">Promedio de "Me Gusta" por Tweet</p>
+                </div>
+                <div class="kpi-card">
+                    <p class="value">34</p>
+                    <p class="label">Promedio de Retweets por Tweet</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="analysis">
+            <h2>Análisis Temático Interactivo</h2>
+            <div class="accordion">
+                
+                <div class="topic">
+                    <div class="topic-header">
+                        <span>1. Percepción de Sabor y Consistencia</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="topic-content">
+                        <h3>Opinión del Cliente:</h3>
+                        <p class="detail">Opiniones divididas: desde “delicioso” hasta “normalito/malo/sobrevalorado”. Se percibe pérdida de sazón al “industrializarse” y problemas de consistencia (frío, muy seco o muy “sopudo”).</p>
+                        <h3>Desafío Estratégico:</h3>
+                        <p>Estandarizar recetas y cocción por local/turno; reforzar control de temperatura; auditorías sensoriales periódicas; recuperar perfiles de sabor tradicionales sin perder escalabilidad.</p>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <div class="topic-header">
+                        <span>2. Precio y Percepción de Valor</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="topic-content">
+                        <h3>Opinión del Cliente:</h3>
+                        <p class="detail">Reclamos por precios altos/“sobrevalorados” versus defensas que argumentan pago por servicio, limpieza y marca. Comparaciones constantes con 'huecas' más baratas.</p>
+                        <h3>Desafío Estratégico:</h3>
+                        <p>Revisar arquitectura de precios, porciones y combos; comunicar mejor el valor (ingredientes, higiene, procesos); ofrecer opciones de entrada y promociones sin diluir la marca.</p>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <div class="topic-header">
+                        <span>3. Medios de Pago y Modernización</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="topic-content">
+                        <h3>Opinión del Cliente:</h3>
+                        <p class="detail">Fuerte crítica por no aceptar tarjetas y métodos digitales. Se percibe desactualización del sistema de cobro.</p>
+                        <h3>Desafío Estratégico:</h3>
+                        <p>Implementar POS con tarjetas, pagos sin contacto, QR y billeteras; comunicar el cambio; medir impacto en ticket y satisfacción.</p>
+                    </div>
+                </div>
+
+                <div class="topic">
+                    <div class="topic-header">
+                        <span>4. Experiencia en Sala: Servicio y Limpieza</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="topic-content">
+                        <h3>Opinión del Cliente:</h3>
+                        <p class="detail">La limpieza es muy valorada (“cocinas parecen quirófanos”). Quejas puntuales por tiempos, autoservicio (bandejas), A/C, y atención inconsistente.</p>
+                        <h3>Desafío Estratégico:</h3>
+                        <p>Mantener estándares de higiene; optimizar flujos de atención/recogida; entrenamiento de servicio; evaluar clima/acomodación en locales críticos.</p>
+                    </div>
+                </div>
+                
+                </div>
+        </section>
+
+        <section id="tweets">
+            <h2>Tweets de Mayor Impacto</h2>
+            <div class="tweet-card">
+                <p class="text">"La señora del café d Tere es la prueba de q trabajando duro se puede llegar a rico. Ella ha demostrado q no es nece..."</p>
+                <p class="stats">❤️ 332 | 🔁 81</p>
+            </div>
+            <div class="tweet-card">
+                <p class="text">"Si el cafe de tere te parece que es caro, turro y puro mkt anda busca otro bolon chtm. El ecuatoriano próspero tiene..."</p>
+                <p class="stats">❤️ 187 | 🔁 63</p>
+            </div>
+            <div class="tweet-card">
+                <p class="text">"Soy cliente regular del Café de Tere. Ahora bien, que sigá sin aceptar tarjetas de crédito es indefendible. Doña Te..."</p>
+                <p class="stats">❤️ 130 | 🔁 35</p>
+            </div>
+        </section>
+
+        <section id="correlations">
+            <h2>Análisis de Correlaciones: ¿Qué nos dicen los datos?</h2>
+            <div class="insights-card">
+                 <p>Hemos encontrado una correlación positiva moderada (<strong>0.37</strong>) entre la cantidad de seguidores de un usuario y el número de "me gusta" que reciben sus tweets sobre la marca. Esto significa que los <strong>comentarios de usuarios con mayor audiencia tienden a generar más engagement positivo</strong> (likes).</p>
+                 <p><strong>Insight Clave:</strong> Colaborar con influencers o clientes leales con una base de seguidores sólida podría ser una estrategia efectiva para amplificar mensajes positivos y mejorar la percepción de la marca de manera orgánica.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Reporte de Análisis de Reputación Digital generado para Café de Tere. Octubre 2025.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Script para el acordeón interactivo
+        const topics = document.querySelectorAll('.accordion .topic');
+
+        topics.forEach(topic => {
+            const header = topic.querySelector('.topic-header');
+            header.addEventListener('click', () => {
+                // Cierra todos los tópicos abiertos excepto el actual si ya está abierto
+                topics.forEach(otherTopic => {
+                    if (otherTopic !== topic && otherTopic.classList.contains('active')) {
+                        otherTopic.classList.remove('active');
+                        otherTopic.querySelector('.topic-content').style.maxHeight = '0px';
+                    }
+                });
+
+                // Alterna la clase 'active' en el tópico clickeado
+                topic.classList.toggle('active');
+                const content = topic.querySelector('.topic-content');
+                if (topic.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    content.style.maxHeight = '0px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
